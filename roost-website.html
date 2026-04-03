@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Roost at Four Seasons | Frostproof, FL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --roost-brown: #2E1A0E;
+    --roost-dark: #1A0F08;
+    --roost-gold: #C89A3E;
+    --roost-gold-light: #DAA550;
+    --roost-cream: #F7EFE0;
+    --roost-warm: #EDD9B5;
+    --roost-muted: #8C7355;
+    --roost-green: #3A5A2E;
+    --roost-green-light: #4D7A3E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--roost-dark);
+    color: var(--roost-cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(26,15,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,154,62,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--roost-gold-light);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--roost-warm); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--roost-gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(58,90,46,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(200,154,62,0.12) 0%, transparent 55%),
+      linear-gradient(160deg, #1A0F08 0%, #2E1A0E 50%, #1A0F08 100%);
+    padding: 0 2rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(200,154,62,0.03) 60px, rgba(200,154,62,0.03) 61px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 60px,
+      rgba(200,154,62,0.03) 60px, rgba(200,154,62,0.03) 61px
+    );
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--roost-gold); margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    line-height: 1.08;
+    color: var(--roost-cream);
+    margin-bottom: 0.4rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em {
+    color: var(--roost-gold-light);
+    font-style: italic;
+  }
+  .hero-subtitle {
+    font-size: 1rem; font-weight: 300; letter-spacing: 0.06em;
+    color: var(--roost-muted); margin-top: 0.5rem; margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--roost-gold);
+    color: var(--roost-dark);
+    border: none; padding: 0.85rem 2rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--roost-gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--roost-cream);
+    border: 1px solid rgba(200,154,62,0.4);
+    padding: 0.85rem 2rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--roost-gold-light); color: var(--roost-gold-light); transform: translateY(-2px); }
+  .hero-rating {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.75rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .hero-stars { color: var(--roost-gold); font-size: 1rem; letter-spacing: 2px; }
+  .hero-rating-text { font-size: 0.8rem; color: var(--roost-muted); }
+  .hero-rating-num { font-size: 0.9rem; font-weight: 700; color: var(--roost-warm); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--roost-gold); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15; color: var(--roost-cream);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--roost-gold-light); font-style: italic; }
+  .section-body {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--roost-muted); max-width: 560px;
+  }
+  .divider-gold {
+    width: 48px; height: 2px;
+    background: var(--roost-gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--roost-brown); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    position: relative; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #3A2210 0%, #1A0F08 100%);
+    border: 1px solid rgba(200,154,62,0.2);
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 1px solid rgba(200,154,62,0.12);
+    pointer-events: none;
+  }
+  .visual-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem; padding: 2rem;
+    text-align: center;
+  }
+  .roost-icon {
+    font-size: 3rem; opacity: 0.6;
+  }
+  .visual-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--roost-gold-light);
+    line-height: 1.3; font-style: italic;
+  }
+  .visual-since {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--roost-muted);
+  }
+  .about-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .badge {
+    padding: 5px 14px;
+    border: 1px solid rgba(200,154,62,0.3);
+    font-size: 0.78rem; letter-spacing: 0.06em; color: var(--roost-warm);
+  }
+
+  /* ── MENU ── */
+  #menu { background: var(--roost-dark); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; margin-top: 3rem; }
+  .menu-cat {
+    background: rgba(46,26,14,0.5);
+    border: 1px solid rgba(200,154,62,0.1);
+    padding: 2rem;
+    transition: background 0.25s;
+  }
+  .menu-cat:hover { background: rgba(46,26,14,0.9); }
+  .menu-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--roost-gold-light);
+    margin-bottom: 1rem;
+  }
+  .menu-items-list { list-style: none; }
+  .menu-items-list li {
+    font-size: 0.88rem; color: var(--roost-muted); padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-weight: 300;
+  }
+  .menu-items-list li:last-child { border-bottom: none; }
+  .price-note {
+    margin-top: 3rem; text-align: center;
+    font-size: 0.85rem; color: var(--roost-muted);
+  }
+  .price-note strong { color: var(--roost-gold-light); font-size: 1.1rem; }
+
+  /* ── HIGHLIGHTS ── */
+  #highlights { background: var(--roost-brown); }
+  .highlights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .hl-card {
+    padding: 2rem 1.5rem;
+    border-top: 2px solid var(--roost-gold);
+  }
+  .hl-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .hl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--roost-cream);
+    margin-bottom: 0.6rem;
+  }
+  .hl-text { font-size: 0.88rem; color: var(--roost-muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--roost-dark); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .review-card {
+    background: rgba(46,26,14,0.4);
+    border: 1px solid rgba(200,154,62,0.12);
+    padding: 2rem;
+  }
+  .review-stars { color: var(--roost-gold); font-size: 0.9rem; margin-bottom: 1rem; }
+  .review-text {
+    font-size: 0.92rem; color: var(--roost-warm);
+    line-height: 1.75; font-style: italic; font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .review-author { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--roost-muted); }
+  .review-author span { color: var(--roost-gold-light); }
+  .rating-hero {
+    text-align: center; margin-bottom: 3rem;
+  }
+  .big-rating {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: var(--roost-gold-light); line-height: 1;
+  }
+  .rating-sub { font-size: 0.8rem; color: var(--roost-muted); margin-top: 0.5rem; letter-spacing: 0.08em; }
+
+  /* ── INFO / VISIT ── */
+  #visit { background: var(--roost-brown); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+  .info-row { display: flex; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid rgba(200,154,62,0.1); }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { font-size: 1rem; min-width: 20px; margin-top: 2px; }
+  .info-label-sm { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--roost-muted); margin-bottom: 3px; }
+  .info-value { font-size: 0.95rem; color: var(--roost-warm); font-weight: 400; }
+  .info-value.closed { color: #D97B5A; }
+  .amenities-list { list-style: none; margin-top: 1rem; }
+  .amenities-list li {
+    font-size: 0.88rem; color: var(--roost-muted); padding: 0.4rem 0;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .amenities-list li::before { content: '—'; color: var(--roost-gold); font-size: 0.7rem; }
+  .amenities-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--roost-cream); margin-bottom: 0.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--roost-dark);
+    border-top: 1px solid rgba(200,154,62,0.12);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--roost-gold-light); margin-bottom: 0.5rem;
+  }
+  .footer-sub { font-size: 0.8rem; color: var(--roost-muted); letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--roost-muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--roost-gold-light); }
+  .footer-copy { font-size: 0.72rem; color: rgba(140,115,85,0.5); margin-top: 2rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .visit-grid { grid-template-columns: 1fr; }
+    .highlights-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">The Roost</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Est. Frostproof, Florida</p>
+  <h1 class="hero-title">The Roost at<br><em>Four Seasons</em></h1>
+  <p class="hero-subtitle">5298 US-27 · Frostproof, FL 33843 · (863) 635-2951</p>
+  <div class="hero-ctas">
+    <a href="#menu" class="btn-primary">See the Menu</a>
+    <a href="#visit" class="btn-outline">Plan Your Visit</a>
+  </div>
+  <div class="hero-rating">
+    <span class="hero-stars">★★★★★</span>
+    <span class="hero-rating-num">4.6</span>
+    <span class="hero-rating-text">· 1,017 Google reviews</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="visual-inner">
+          <div class="roost-icon">🍳</div>
+          <p class="visual-tagline">"Good food, good people, every time."</p>
+          <p class="visual-since">Frostproof's Neighborhood Table</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Comfort food the way it <em>should be</em></h2>
+        <div class="divider-gold"></div>
+        <p class="section-body">
+          Tucked along US-27 in the heart of Frostproof, The Roost at Four Seasons is a laid-back neighborhood eatery where comfort food meets genuine hospitality. Whether you're rolling in for a morning biscuit, a lunch salad bar, or a dinner of grilled fish and baked potato — Niko, Natalia, and the whole crew make you feel right at home.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          Newly remodeled with a fresh menu, great coffee, and a salad bar locals swear by. Dine-in, takeaway, or delivery — we've got you covered.
+        </p>
+        <div class="about-badges">
+          <span class="badge">Dine-in</span>
+          <span class="badge">Takeaway</span>
+          <span class="badge">Delivery</span>
+          <span class="badge">Accepts Reservations</span>
+          <span class="badge">Family Friendly</span>
+          <span class="badge">Wheelchair Accessible</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <p class="section-label">What We Serve</p>
+      <h2 class="section-title">Highlights from the <em>Kitchen</em></h2>
+      <div class="divider-gold" style="margin:1.5rem auto;"></div>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-cat">
+        <p class="menu-cat-title">Breakfast Favorites</p>
+        <ul class="menu-items-list">
+          <li>One Egg, Home Fries or Grits, Bacon or Sausage &amp; Toast</li>
+          <li>Denver Omelet</li>
+          <li>Cinnamon Roll</li>
+          <li>Biscuits and Gravy</li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <p class="menu-cat-title">Salads &amp; Starters</p>
+        <ul class="menu-items-list">
+          <li>Salad Bar</li>
+          <li>The Roost Salad</li>
+          <li>Onion Rings</li>
+          <li>Baked Potato</li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <p class="menu-cat-title">Mains &amp; Classics</p>
+        <ul class="menu-items-list">
+          <li>Grilled Fish with Baked Potato</li>
+          <li>Liver &amp; Onions with Gravy</li>
+          <li>Pineapple Chicken</li>
+          <li>Burger &amp; Fries</li>
+        </ul>
+      </div>
+      <div class="menu-cat">
+        <p class="menu-cat-title">Drinks &amp; More</p>
+        <ul class="menu-items-list">
+          <li>Coffee (Great coffee — regulars agree)</li>
+          <li>Tea Selection</li>
+          <li>Dessert options available</li>
+          <li>Kids' Menu</li>
+        </ul>
+      </div>
+    </div>
+    <p class="price-note reveal">
+      Meals priced <strong>$10 – $20</strong> per person &nbsp;·&nbsp; Credit, debit &amp; NFC payments accepted
+    </p>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section id="highlights">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-label">Why Locals Love Us</p>
+      <h2 class="section-title">More than just a <em>meal</em></h2>
+      <div class="divider-gold" style="margin:1.5rem auto;"></div>
+    </div>
+    <div class="highlights-grid reveal">
+      <div class="hl-card">
+        <div class="hl-icon">☕</div>
+        <p class="hl-title">Great Coffee &amp; Tea</p>
+        <p class="hl-text">Start your morning right. Our coffee keeps coming and our tea selection keeps surprising. Locals come back just for the cup.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">🥗</div>
+        <p class="hl-title">Legendary Salad Bar</p>
+        <p class="hl-text">Our salad bar is a Frostproof institution. Fresh, generous, and the reason half our regulars show up every week without fail.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">❤️</div>
+        <p class="hl-title">Family &amp; Staff</p>
+        <p class="hl-text">Niko and Natalia make every guest feel like family. Friendly, attentive service is part of the recipe here — not an afterthought.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">🍽️</div>
+        <p class="hl-title">All-Day Dining</p>
+        <p class="hl-text">Breakfast, brunch, lunch, or dinner — we serve from early morning through the evening, seven days a week. Solo diners always welcome.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">🅿️</div>
+        <p class="hl-title">Easy &amp; Accessible</p>
+        <p class="hl-text">Free parking lot, wheelchair-accessible entrance, seating and restrooms. Getting here and getting comfortable is never an issue.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">📍</div>
+        <p class="hl-title">Local Flavor</p>
+        <p class="hl-text">Proudly serving local specialties on US-27. We're a piece of Frostproof — the kind of roadside gem that keeps travelers coming back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="rating-hero reveal">
+      <p class="big-rating">4.6</p>
+      <div class="hero-stars" style="font-size:1.3rem; color:#C89A3E; margin:0.5rem 0;">★★★★★</div>
+      <p class="rating-sub">Based on 1,017 Google Reviews</p>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Newly remodeled, new menu, great service, friendly staff... will return soon."</p>
+        <p class="review-author">Google Review · <span>Verified Guest</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great breakfast, very nice people, very good food, good price. Love the place."</p>
+        <p class="review-author">Google Review · <span>Verified Guest</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"They offer a salad bar but I have always ordered the wonderful burger and fries."</p>
+        <p class="review-author">Google Review · <span>Verified Guest</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We were warmly greeted and seated. Kelsie was our waitress — friendly and helpful, kept the coffee hot the entire time."</p>
+        <p class="review-author"><span>Nick Berick</span> · Local Guide · 253 reviews</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I am never disappointed with the food or service. Our server was very attentive and friendly."</p>
+        <p class="review-author"><span>Anna Salazar</span> · Local Guide · 58 reviews</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Our family loves Niko and Natalia. They make you feel like family when you're in there. Can't go wrong with any item on the menu."</p>
+        <p class="review-author"><span>Larry Bobe</span> · Verified Guest</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Come on <em>in</em></h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="visit-grid reveal">
+      <div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <p class="info-label-sm">Address</p>
+            <p class="info-value">5298 US-27, Frostproof, FL 33843</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📞</span>
+          <div>
+            <p class="info-label-sm">Phone</p>
+            <p class="info-value">+1 (863) 635-2951</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕐</span>
+          <div>
+            <p class="info-label-sm">Hours</p>
+            <p class="info-value">Opens 7 am · Breakfast through Dinner</p>
+            <p class="info-value" style="font-size:0.82rem; color:var(--roost-muted); margin-top:4px;">Call ahead to confirm current hours</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💳</span>
+          <div>
+            <p class="info-label-sm">Payment</p>
+            <p class="info-value">Credit · Debit · NFC / Mobile Pay</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💰</span>
+          <div>
+            <p class="info-label-sm">Price Range</p>
+            <p class="info-value">$10 – $20 per person</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="amenities-title">Everything you need</p>
+        <ul class="amenities-list">
+          <li>Free parking lot &amp; street parking</li>
+          <li>Wheelchair-accessible entrance &amp; seating</li>
+          <li>Free Wi-Fi</li>
+          <li>Kids' menu &amp; high chairs</li>
+          <li>Reservations accepted</li>
+          <li>Dine-in, takeaway &amp; delivery</li>
+          <li>Comfortable, casual atmosphere</li>
+          <li>Great for families, groups &amp; solo diners</li>
+          <li>Serving breakfast, brunch, lunch &amp; dinner</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">The Roost at Four Seasons</p>
+  <p class="footer-sub">5298 US-27 · Frostproof, FL 33843</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 The Roost at Four Seasons · All rights reserved</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
